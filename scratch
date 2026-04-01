@@ -1,0 +1,27 @@
+// src/grid/actions/keyBindings.ts (新增 Ctrl+Number 綁定)
+
+// ============================================
+// 6.3 Header 導航 - Ctrl+Number 跳至第 N 個 Header Cell
+// ============================================
+
+// 生成 Ctrl+1 ~ Ctrl+9 的快捷鍵綁定
+const headerJumpBindings: KeyBinding[] = Array.from({ length: 9 }, (_, i) => ({
+  key: String(i + 1),
+  ctrl: true,
+  when: (ctx) => !ctx.isEditing,
+  action: 'navigate.headerCell',
+  payload: { headerCellIndex: i },
+  preventDefault: true
+}));
+
+// ============================================
+// 合併到 defaultKeyBindings
+// ============================================
+export const defaultKeyBindings: KeyBinding[] = [
+  // ... 現有的綁定 ...
+  
+  // ✅ 新增：Ctrl+Number 跳至 Header
+  ...headerJumpBindings,
+  
+  // ... 其他綁定 ...
+];

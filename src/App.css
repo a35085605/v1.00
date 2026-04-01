@@ -1,0 +1,106 @@
+/* src/App.css */
+
+/* 應用程式特定樣式 */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Tab 切換動畫 */
+.tab-content-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.tab-content-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms, transform 200ms;
+}
+
+.tab-content-exit {
+  opacity: 1;
+}
+
+.tab-content-exit-active {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+/* 可調整大小的面板 */
+.resizable-panel {
+  position: relative;
+}
+
+.resize-handle {
+  position: absolute;
+  background: rgb(209 213 219); /* gray-300 */
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+
+.resize-handle:hover {
+  background: rgb(96 165 250); /* blue-400 */
+}
+
+.resize-handle-horizontal {
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+}
+
+.resize-handle-vertical {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  cursor: row-resize;
+}
+
+/* 效能優化 */
+.performance-optimized {
+  will-change: transform;
+  contain: layout style paint;
+}
+
+/* 無障礙輔助 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 高對比模式支援 */
+@media (prefers-contrast: high) {
+  .table-cell {
+    border-width: 2px;
+  }
+  
+  .table-cell-selected {
+    box-shadow: 0 0 0 3px rgb(37 99 235); /* blue-600 */
+  }
+}
+
+/* 減動畫模式支援 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode 預留 */
+@media (prefers-color-scheme: dark) {
+  /* 未來實作 dark mode 時使用 */
+}
